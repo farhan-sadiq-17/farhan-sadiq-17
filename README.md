@@ -1,6 +1,4 @@
-# Hi, I am Farhan Sadiq 👋
-
-I am a CS student.
+# Hi, I am Farhan
 
 I want to create something fun, something interesting, that will help people in many ways.
 
