@@ -1,0 +1,38 @@
+name: Sign rug
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  sign:
+    if: startsWith(github.event.issue.title, 'Sign my rug')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add tile
+        env:
+          TILE_USER: ${{ github.event.issue.user.login }}
+          TILE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          python3 - << 'PY'
+          import os, pathlib, re
+          user=os.environ['TILE_USER']; title=os.environ['TILE_TITLE'].lower()
+          colour=next((c for c in ['red','blue','green','yellow'] if c in title),'green')
+          icon={'red':'🟥','blue':'🟦','green':'🟩','yellow':'🟨'}[colour]
+          p=pathlib.Path('README.md'); s=p.read_text()
+          if f'@{user}' not in s:
+              s=s.replace('<!-- /SIGNATURES -->', f'{icon} [@{user}](https://github.com/{user})  \n<!-- /SIGNATURES -->')
+              p.write_text(s)
+          PY
+          git config user.name "farhan-sadiq-17"
+          git config user.email "farhan-sadiq-17@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || git commit -m "Sign rug tile"
+          git push
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({owner:context.repo.owner,repo:context.repo.repo,issue_number:context.issue.number,body:'Tile woven into the rug. Thank you for visiting 🧶'});
+            await github.rest.issues.update({owner:context.repo.owner,repo:context.repo.repo,issue_number:context.issue.number,state:'closed'});
