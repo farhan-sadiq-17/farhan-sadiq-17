@@ -24,8 +24,8 @@ for r in range(7):
   v=rng.random(); col='#dfe8dd' if v<.3 else '#9fd3a8' if v<.58 else '#3aa655' if v<.85 else '#14532d'
   p.append(f'<rect x="{150+c*35}" y="{330+r*15}" width="30" height="11" rx="3" fill="{col}"/>')
 p.append('<text x="600" y="155" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="bold" fill="#0f3d3e">Farhan Sadiq</text>')
-p.append('<text x="600" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#c0392b">CS student. Fun ideas, useful things.</text>')
-p.append('<text x="600" y="255" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#333">Ki Korbo  ·  Ojuhater Baksho  ·  Screen-e Baji  ·  Video Editing Kits</text>')
+p.append('<text x="600" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#c0392b">I love to bring crazy ideas into reality.</text>')
+p.append('<text x="600" y="255" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#333">Something interesting and fun lives here. Let us explore.</text>')
 p.append(f'<text x="600" y="300" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#666">Jamdani motif of {today.isoformat()}, woven from {activity} recent GitHub moments</text>')
 p.append('</svg>')
 pathlib.Path('header.svg').write_text(''.join(p))
